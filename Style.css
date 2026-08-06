@@ -1,0 +1,713 @@
+/* ============================================================
+   Cell biology portfolio — stylesheet
+   Theme: a journal figure. Sections are labelled panels (A, B, C)
+   with captions; the palette comes from two-channel fluorescence
+   merges (magenta + cyan) on a dark specimen field.
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* colour */
+  --field:  #0E1420;   /* dark specimen field (hero, footer) */
+  --field-2:#161E2C;   /* raised surface on the field */
+  --bench:  #F1F3EF;   /* pale bench paper (page background) */
+  --card:   #FFFFFF;
+  --ink:    #171C24;   /* body text */
+  --muted:  #5F6B75;   /* secondary text */
+  --rule:   #D8DCD6;   /* hairlines */
+  --mag:    #B0398C;   /* magenta channel — primary accent */
+  --cyan:   #2A8C93;   /* cyan channel — secondary accent */
+  --dapi:   #4C7DF0;   /* nuclear stain, hero field only */
+
+  /* type */
+  --display: "Spectral", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* rhythm */
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --wide: 1180px;
+}
+
+/* ---------- 2. Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bench);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--mag); }
+
+:focus-visible {
+  outline: 2px solid var(--mag);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap { max-width: var(--wide); margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--mag); color: #fff;
+  padding: .6rem 1rem; z-index: 200;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- 3. Typography ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 .5em;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 .9rem;
+}
+
+/* journal-style caption: mono figure tag, italic lead-in, roman body */
+.caption {
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0;
+}
+.caption .tag {
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.caption .lead {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* the recurring instrument motif: a microscope scale bar */
+.scalebar {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scalebar::before {
+  content: "";
+  width: 68px; height: 3px;
+  background: currentColor;
+  flex: none;
+}
+
+/* ---------- 4. Slide-label navigation ---------- */
+.slidebar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14, 20, 32, .94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.slidebar__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 58px;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.slidebar__name {
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+}
+.slidebar__name:hover { color: var(--mag); }
+
+.slidenav {
+  display: flex;
+  gap: .35rem;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.slidenav::-webkit-scrollbar { display: none; }
+
+.slidenav a {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .68);
+  text-decoration: none;
+  padding: .45rem .6rem;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.slidenav a:hover { color: #fff; }
+.slidenav a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: var(--mag);
+}
+
+/* ---------- 5. Hero: the specimen field ---------- */
+.field {
+  position: relative;
+  background: var(--field);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.field__cells {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.cell {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(14px);
+  opacity: .5;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--dx), var(--dy), 0); }
+}
+
+.field__inner {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding: clamp(4rem, 12vw, 7.5rem) var(--gutter) clamp(2.5rem, 6vw, 4rem);
+}
+.field .eyebrow { color: rgba(255, 255, 255, .58); }
+
+.field h1 {
+  font-size: clamp(2.75rem, 8vw, 5.25rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+}
+.field h1 em {
+  font-style: normal;
+  color: var(--mag);
+}
+
+.field__lede {
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .84);
+  max-width: 46ch;
+  margin: 0 0 2.25rem;
+}
+.field .scalebar { color: rgba(255, 255, 255, .5); }
+
+/* compact variant used on interior pages */
+.field--compact .field__inner {
+  padding-block: clamp(2.75rem, 7vw, 4.25rem) clamp(2rem, 4vw, 2.75rem);
+}
+.field--compact h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); }
+.field--compact .caption { color: rgba(255, 255, 255, .68); }
+.field--compact .caption .tag,
+.field--compact .caption .lead { color: #fff; }
+
+/* ---------- 6. Panels ---------- */
+.panels { padding-block: clamp(3rem, 7vw, 5rem); }
+
+.panel {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0 1.75rem;
+  padding-block: clamp(2.25rem, 5vw, 3.25rem);
+  border-top: 1px solid var(--rule);
+}
+.panel:first-of-type { border-top: 0; padding-top: 0; }
+
+.panel__letter {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mag);
+  padding-top: .15rem;
+}
+
+.panel__body > :first-child { margin-top: 0; }
+.panel__body h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  margin-bottom: .75rem;
+}
+.panel__body h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+.panel__body p { max-width: var(--measure); }
+.panel__body > .caption { margin-top: 1.5rem; }
+
+/* ---------- 7. Entries (projects, articles, certificates…) ---------- */
+.entries {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+.entries--two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.entry {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--cyan);
+  padding: 1.4rem 1.5rem;
+  transition: border-left-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.entry:hover {
+  border-left-color: var(--mag);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -14px rgba(23, 28, 36, .35);
+}
+.entry h3 { margin-bottom: .35rem; }
+.entry h3 a { color: var(--ink); text-decoration: none; }
+.entry h3 a:hover { color: var(--mag); }
+.entry p { margin: 0; font-size: .95rem; color: var(--muted); }
+.entry .eyebrow { margin-bottom: .5rem; }
+
+/* small metadata chips: techniques, tools, organisms */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .9rem 0 0;
+  padding: 0;
+}
+.tags li {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid rgba(42, 140, 147, .35);
+  padding: .2rem .5rem;
+}
+
+/* ---------- 8. Specimen data (definition list) ---------- */
+.specimen {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+.specimen div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 2fr;
+  gap: 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.specimen dt {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: .15rem;
+}
+.specimen dd { margin: 0; font-size: .95rem; }
+
+/* ---------- 9. Contents list (home page section index) ---------- */
+.contents {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.contents li { border-bottom: 1px solid var(--rule); }
+.contents a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.05rem .25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.contents a:hover { background: rgba(176, 57, 140, .05); }
+.contents .letter {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--mag);
+}
+.contents .label { font-family: var(--display); font-size: 1.25rem; }
+.contents .note { font-size: .85rem; color: var(--muted); }
+.contents a:hover .label { color: var(--mag); }
+
+/* ---------- 10. Footer ---------- */
+.colophon {
+  background: var(--field);
+  color: rgba(255, 255, 255, .68);
+  padding-block: clamp(2.5rem, 6vw, 3.5rem);
+  font-size: .9rem;
+}
+.colophon a { color: #fff; }
+.colophon a:hover { color: var(--mag); }
+.colophon__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.colophon .eyebrow { color: rgba(255, 255, 255, .45); }
+.colophon ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+/* ---------- 11. Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 12. Responsive ---------- */
+@media (max-width: 700px) {
+  .slidebar__inner { gap: .75rem; }
+  .slidebar__name { font-size: .7rem; }
+  .panel { grid-template-columns: 1fr; gap: 0; }
+  .panel__letter { margin-bottom: .4rem; }
+  .specimen div { grid-template-columns: 1fr; gap: .1rem; }
+  .contents a { grid-template-columns: 1.75rem 1fr; }
+  .contents .note { grid-column: 2; }
+}
+
+/* ---------- 13. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cell { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ============================================================
+   14. MOTION LAYER
+   Every animation here is borrowed from something real:
+   focusing a scope, merging fluorescence channels, a confocal
+   scan sweeping the field, cytokinesis, kinesin walking a
+   microtubule, and a fluorophore lighting up under excitation.
+   All of it switches off under prefers-reduced-motion (§13).
+   ============================================================ */
+
+/* ---- 14.1 Kinesin scroll indicator ----------------------------
+   A microtubule pinned under the nav. The vesicle is cargo being
+   walked along it — its position is your scroll position.        */
+.microtubule {
+  position: fixed;
+  top: 58px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 99;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, .16) 0 5px,
+    transparent 5px 10px
+  );
+  pointer-events: none;
+}
+.microtubule::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--progress, 0%);
+  background: linear-gradient(90deg, var(--cyan), var(--mag));
+  transition: width .08s linear;
+}
+.vesicle {
+  position: absolute;
+  top: 50%;
+  left: var(--progress, 0%);
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: var(--mag);
+  box-shadow: 0 0 10px 2px rgba(176, 57, 140, .75);
+  transform: translateY(-50%);
+  transition: left .08s linear;
+}
+/* the 8 nm hand-over-hand step of a kinesin motor */
+.vesicle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: step 0.5s steps(2, end) infinite;
+}
+@keyframes step {
+  0%, 49%  { transform: translateY(-1.5px); }
+  50%, 100%{ transform: translateY(1.5px); }
+}
+
+@media (max-width: 700px) {
+  .microtubule { top: 58px; }
+}
+
+/* ---- 14.2 Hero: focus pull + channel merge --------------------
+   The title arrives the way a merged image does — separate
+   fluorescence channels, offset and out of focus, converging.    */
+.field h1 { position: relative; display: inline-block; }
+
+.chan {
+  display: block;
+  animation-duration: 1.5s;
+  animation-timing-function: cubic-bezier(.16, .84, .28, 1);
+  animation-fill-mode: both;
+}
+/* the real title — everything else is a ghost that fades out */
+.chan--base { animation-name: focus-pull; }
+@keyframes focus-pull {
+  0%   { opacity: 0; filter: blur(14px); letter-spacing: .04em; }
+  55%  { opacity: 1; }
+  100% { opacity: 1; filter: blur(0);   letter-spacing: -0.03em; }
+}
+
+.chan--dapi,
+.chan--cyan {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation-name: channel-merge;
+}
+.chan--dapi { color: var(--dapi); --offset: -26px; }
+.chan--cyan { color: var(--cyan); --offset: 26px; animation-delay: .1s; }
+/* the accented word takes the channel colour too, not the magenta accent */
+.field h1 .chan--dapi em,
+.field h1 .chan--cyan em { font-style: normal; color: inherit; }
+
+@keyframes channel-merge {
+  0%   { opacity: 0;   transform: translate3d(var(--offset), 0, 0); filter: blur(12px); }
+  35%  { opacity: .85; filter: blur(6px); }
+  100% { opacity: 0;   transform: translate3d(0, 0, 0);             filter: blur(0); }
+}
+
+/* the confocal scan line, one pass across the field on load */
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  top: 0;
+  background: linear-gradient(90deg, transparent, rgba(42, 140, 147, .85), transparent);
+  box-shadow: 0 0 22px 3px rgba(42, 140, 147, .45);
+  animation: scan 2.1s ease-in-out .15s both;
+  pointer-events: none;
+}
+@keyframes scan {
+  0%   { transform: translateY(0);      opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(var(--scan-depth, 460px)); opacity: 0; }
+}
+
+/* ---- 14.3 Living cells in the field ---------------------------
+   Membranes are not circles. These wobble as they drift.         */
+.cell {
+  border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+  animation: drift linear infinite, membrane 12s ease-in-out infinite;
+}
+@keyframes membrane {
+  0%, 100% { border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%; }
+  33%      { border-radius: 56% 44% 46% 54% / 44% 56% 44% 56%; }
+  66%      { border-radius: 48% 52% 58% 42% / 56% 48% 52% 44%; }
+}
+
+/* one cell in the field divides, roughly once a minute */
+.mitosis {
+  position: absolute;
+  pointer-events: none;
+}
+.mitosis i {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--dapi);
+  filter: blur(13px);
+  opacity: 0;
+  animation: cytokinesis 46s ease-in-out infinite;
+}
+.mitosis i:last-child { animation-name: cytokinesis-b; }
+
+/* prophase swell, metaphase pinch, then the daughters separate */
+@keyframes cytokinesis {
+  0%, 6%   { opacity: 0;   transform: translateX(0) scale(.8); }
+  14%      { opacity: .42; transform: translateX(0) scale(1.15); }
+  22%      { opacity: .42; transform: translateX(0) scale(1); }
+  40%      { opacity: .38; transform: translateX(-42px) scale(.82); }
+  62%      { opacity: .3;  transform: translateX(-72px) scale(.8); }
+  80%, 100%{ opacity: 0;   transform: translateX(-88px) scale(.78); }
+}
+@keyframes cytokinesis-b {
+  0%, 6%   { opacity: 0;   transform: translateX(0) scale(.8); }
+  14%      { opacity: .42; transform: translateX(0) scale(1.15); }
+  22%      { opacity: .42; transform: translateX(0) scale(1); }
+  40%      { opacity: .38; transform: translateX(42px) scale(.82); }
+  62%      { opacity: .3;  transform: translateX(72px) scale(.8); }
+  80%, 100%{ opacity: 0;   transform: translateX(88px) scale(.78); }
+}
+
+/* ---- 14.4 Panel letters stain as they enter view --------------
+   A fluorophore doesn't fade in, it lights up when excited.      */
+.panel__letter {
+  opacity: 0;
+  transform: scale(.9);
+}
+.reveal.is-visible .panel__letter {
+  animation: excite .9s cubic-bezier(.16, .84, .28, 1) .12s both;
+}
+@keyframes excite {
+  0%   { opacity: 0; transform: scale(.9); text-shadow: none; }
+  45%  { opacity: 1; transform: scale(1.06);
+         text-shadow: 0 0 26px rgba(176, 57, 140, .9), 0 0 8px rgba(176, 57, 140, .7); }
+  100% { opacity: 1; transform: scale(1); text-shadow: none; }
+}
+
+/* entries within a panel arrive in sequence, not all at once */
+.reveal .entry {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.reveal.is-visible .entry {
+  animation: settle .5s ease-out both;
+  animation-delay: calc(.18s + var(--i, 0) * .07s);
+}
+@keyframes settle {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- 14.5 Hover micro-interactions ----------------------------
+   Stain spreading from the edge of a coverslip.                  */
+.entry { overflow: hidden; }
+.entry::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(ellipse at left center,
+              rgba(176, 57, 140, .11), transparent 70%);
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity .3s ease, transform .45s ease;
+  pointer-events: none;
+}
+.entry:hover::before { opacity: 1; transform: translateX(0); }
+.entry > * { position: relative; }
+
+/* tags glow like a positive signal */
+.tags li { transition: color .2s ease, border-color .2s ease, box-shadow .25s ease; }
+.entry:hover .tags li {
+  border-color: rgba(42, 140, 147, .6);
+  box-shadow: 0 0 12px -3px rgba(42, 140, 147, .55);
+}
+
+/* nav underline draws in like a scale bar */
+.slidenav a { position: relative; border-bottom-color: transparent; }
+.slidenav a::after {
+  content: "";
+  position: absolute;
+  left: .6rem; right: .6rem; bottom: 0;
+  height: 2px;
+  background: var(--mag);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .28s cubic-bezier(.16, .84, .28, 1);
+}
+.slidenav a:hover::after { transform: scaleX(1); }
+.slidenav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* contents rows: the letter brightens, the row eases open */
+.contents a { transition: background .25s ease, padding-left .25s ease; }
+.contents a:hover { padding-left: .9rem; }
+.contents .letter { transition: transform .25s ease, text-shadow .25s ease; }
+.contents a:hover .letter {
+  text-shadow: 0 0 16px rgba(176, 57, 140, .8);
+}
+
+/* the scale bar under the hero measures itself out on load */
+.field .scalebar::before {
+  animation: measure 1s cubic-bezier(.16, .84, .28, 1) 1.5s both;
+}
+@keyframes measure {
+  from { width: 0; }
+  to   { width: 68px; }
+}
+.field .scalebar { animation: fade-up .8s ease-out 1.35s both; }
+.field__lede     { animation: fade-up .8s ease-out 1.15s both; }
+.field .eyebrow  { animation: fade-up .7s ease-out .25s both; }
+.field--compact .caption { animation: fade-up .8s ease-out 1.05s both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- 14.6 Reduced motion: hard off ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .chan--dapi,
+  .chan--cyan,
+  .field::after,
+  .vesicle::after,
+  .mitosis { display: none; }
+
+  .cell { animation: none; }
+
+  .chan--base,
+  .field .eyebrow,
+  .field__lede,
+  .field .scalebar,
+  .field--compact .caption,
+  .reveal.is-visible .panel__letter,
+  .reveal.is-visible .entry,
+  .field .scalebar::before {
+    animation: none;
+  }
+  .panel__letter,
+  .reveal .entry { opacity: 1; transform: none; }
+  .field .scalebar::before { width: 68px; }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Your Name</title>
+<meta name="description" content="Lab and independent cell biology projects.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Scroll indicator: a vesicle walked along a microtubule. Purely decorative. -->
+<div class="microtubule" aria-hidden="true"><span class="vesicle"></span></div>
+
+<!-- ============ NAVIGATION (same on every page — update all 6 files if you change it) ============ -->
+<header class="slidebar">
+  <div class="slidebar__inner">
+    <a class="slidebar__name" href="index.html">Your Name</a>
+    <nav class="slidenav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="articles.html">Articles</a>
+      <a href="certificates.html">Certificates</a>
+      <a href="independent-learning.html">Independent Learning</a>
+      <a href="volunteer.html">Volunteer Work</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="field field--compact">
+    <div class="field__cells" aria-hidden="true"></div>
+    <div class="field__inner">
+      <p class="eyebrow">Fig. 2 &nbsp;|&nbsp; Projects</p>
+      <h1>Projects</h1>
+      <p class="caption">
+        <span class="tag">Fig. 2 |</span>
+        <span class="lead">Lab and independent work.</span>
+        Each entry lists the question, the method, and what actually came out of it.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap panels">
+    <section class="panel reveal">
+      <p class="panel__letter" aria-hidden="true">A</p>
+      <div class="panel__body">
+        <h2>Lab work</h2>
+        <p>Projects done inside a research group, with supervision.</p>
+        <ul class="entries entries--two">
+      <li class="entry">
+        <p class="eyebrow">A1 &nbsp;·&nbsp; Undergraduate thesis</p>
+        <h3>Actin remodelling during wound-edge migration</h3>
+        <p>Quantified leading-edge actin density in scratch-assay fibroblasts across a 12-hour window, using fixed timepoints and phalloidin staining. Wrote a Fiji macro to segment the wound edge so the measurement wasn't drawn by hand.</p>
+        <ul class="tags">
+            <li>Cell culture</li>
+            <li>Immunofluorescence</li>
+            <li>Confocal</li>
+            <li>Fiji macro</li>
+        </ul>
+      </li>
+      <li class="entry">
+        <p class="eyebrow">A2 &nbsp;·&nbsp; Course research project</p>
+        <h3>Mitochondrial morphology under oxidative stress</h3>
+        <p>Compared network fragmentation in HeLa cells after peroxide treatment against an untreated control, scored blind. Small effect, wide error bars — written up honestly as inconclusive at the sample size we had.</p>
+        <ul class="tags">
+            <li>MitoTracker</li>
+            <li>Widefield</li>
+            <li>R</li>
+            <li>Blind scoring</li>
+        </ul>
+      </li>
+        </ul>
+        <p class="caption">
+          <span class="tag">Fig. 2a |</span>
+          <span class="lead">Supervised research.</span>
+          Full protocols and raw counts available on request.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <p class="panel__letter" aria-hidden="true">B</p>
+      <div class="panel__body">
+        <h2>Independent projects</h2>
+        <p>Things I built on my own time, usually because an analysis step annoyed me.</p>
+        <ul class="entries entries--two">
+      <li class="entry">
+        <p class="eyebrow">B1 &nbsp;·&nbsp; Tool</p>
+        <h3><a href="https://github.com/yourusername/nuclei-counter">Nuclei counter for immunofluorescence images</a></h3>
+        <p>A small Python script that thresholds DAPI channels and counts nuclei with watershed separation, so I stopped counting by hand at 1am. Validated against 200 manually counted fields.</p>
+        <ul class="tags">
+            <li>Python</li>
+            <li>scikit-image</li>
+            <li>Watershed</li>
+        </ul>
+      </li>
+      <li class="entry">
+        <p class="eyebrow">B2 &nbsp;·&nbsp; Analysis</p>
+        <h3><a href="https://github.com/yourusername/migration-reanalysis">Re-analysis of a published migration dataset</a></h3>
+        <p>Pulled a public cell-tracking dataset and reproduced the figure from the original paper, then checked whether the reported effect survived a different track-filtering threshold.</p>
+        <ul class="tags">
+            <li>R</li>
+            <li>tidyverse</li>
+            <li>Reproducibility</li>
+        </ul>
+      </li>
+        </ul>
+        <p class="caption">
+          <span class="tag">Fig. 2b |</span>
+          <span class="lead">Self-directed work.</span>
+          Code is on GitHub with the notebooks that produced each figure.
+        </p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="colophon">
+  <div class="wrap colophon__grid">
+    <div>
+      <p class="eyebrow">Your Name</p>
+      <p style="margin:0">Cell biology portfolio · <a href="mailto:you@example.com">you@example.com</a></p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/yourusername">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/yourusername">LinkedIn</a></li>
+      <li><a href="assets/cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

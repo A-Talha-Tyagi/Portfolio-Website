@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: your name and a one-line description. This is what shows up in Google. -->
+<title>Your Name — Cell Biology Portfolio</title>
+<meta name="description" content="Undergraduate research portfolio in cell biology: projects, articles, certificates, independent learning and volunteer work.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Scroll indicator: a vesicle walked along a microtubule. Purely decorative. -->
+<div class="microtubule" aria-hidden="true"><span class="vesicle"></span></div>
+
+<!-- ============ NAVIGATION (same on every page — update all 6 files if you change it) ============ -->
+<header class="slidebar">
+  <div class="slidebar__inner">
+    <a class="slidebar__name" href="index.html">Your Name</a>
+    <nav class="slidenav" aria-label="Sections">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="articles.html">Articles</a>
+      <a href="certificates.html">Certificates</a>
+      <a href="independent-learning.html">Independent Learning</a>
+      <a href="volunteer.html">Volunteer Work</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="field">
+    <div class="field__cells" aria-hidden="true"></div>
+    <div class="field__inner">
+      <p class="eyebrow">Fig. 1 &nbsp;|&nbsp; Overview</p>
+      <!-- EDIT: your name. The <em> wraps the part you want in magenta. -->
+      <h1>Your <em>Name</em></h1>
+      <!-- EDIT: one sentence. Say what you study and what question you want to work on. -->
+      <p class="field__lede">
+        Fourth-year cell and molecular biology student working on how the
+        cytoskeleton reorganises during cell migration — and applying to
+        research-based master's programmes for Fall 2027.
+      </p>
+      <p class="scalebar">Toronto, ON &nbsp;·&nbsp; Updated August 2026</p>
+    </div>
+  </section>
+
+  <!-- ============ PANELS ============ -->
+  <div class="wrap panels">
+
+    <!-- Panel A — the bio -->
+    <section class="panel reveal" id="about">
+      <p class="panel__letter" aria-hidden="true">A</p>
+      <div class="panel__body">
+        <h2>About me</h2>
+        <!-- EDIT: two or three short paragraphs. Write it the way you'd explain
+             yourself to a PI you want to work with — what pulled you in, what
+             you can actually do at the bench, and where you're heading. -->
+        <p>
+          I came to cell biology through a second-year microscopy lab, where I spent
+          an afternoon watching fixed fibroblasts under a widefield scope and realised
+          that almost everything interesting about a cell is a question about
+          organisation in space and time. Since then I've been building toward the
+          skills that let me ask those questions properly.
+        </p>
+        <p>
+          Most of my hands-on work has been in imaging and standard wet-lab
+          molecular technique: mammalian cell culture, immunofluorescence staining,
+          confocal acquisition, and quantifying the results in ImageJ and R rather
+          than by eye. I care a lot about the analysis half — a beautiful image that
+          nobody has counted is not yet a result.
+        </p>
+        <p>
+          I'm applying to research-based master's programmes in cell biology, and I'm
+          most drawn to labs studying cytoskeletal dynamics, membrane trafficking, and
+          the mechanics of cell migration. This site collects what I've built and
+          learned so far.
+        </p>
+
+        <!-- EDIT: swap these rows for your own details, or delete the whole block. -->
+        <dl class="specimen">
+          <div>
+            <dt>Programme</dt>
+            <dd>BSc Cell &amp; Molecular Biology, University Name (expected 2027)</dd>
+          </div>
+          <div>
+            <dt>Bench techniques</dt>
+            <dd>Mammalian cell culture · immunofluorescence · Western blot · PCR &amp; gel electrophoresis · live-cell imaging</dd>
+          </div>
+          <div>
+            <dt>Analysis</dt>
+            <dd>ImageJ / Fiji · R (tidyverse, ggplot2) · Python (pandas, scikit-image)</dd>
+          </div>
+          <div>
+            <dt>Looking for</dt>
+            <dd>MSc supervision starting Fall 2027 — cytoskeleton, trafficking, cell migration</dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <!-- EDIT: your email and links. -->
+            <dd>
+              <a href="mailto:you@example.com">you@example.com</a> ·
+              <a href="https://github.com/yourusername">GitHub</a> ·
+              <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+            </dd>
+          </div>
+        </dl>
+
+        <p class="caption">
+          <span class="tag">Fig. 1a |</span>
+          <span class="lead">Background and current direction.</span>
+          Full CV available on request.
+        </p>
+      </div>
+    </section>
+
+    <!-- Panel B — section index -->
+    <section class="panel reveal" id="contents">
+      <p class="panel__letter" aria-hidden="true">B</p>
+      <div class="panel__body">
+        <h2>What's here</h2>
+        <p>Each section is its own page. Work in progress is marked as such rather than hidden.</p>
+
+        <ul class="contents">
+          <li>
+            <a href="projects.html">
+              <span class="letter" aria-hidden="true">C</span>
+              <span class="label">Projects</span>
+              <span class="note">Lab and independent work</span>
+            </a>
+          </li>
+          <li>
+            <a href="articles.html">
+              <span class="letter" aria-hidden="true">D</span>
+              <span class="label">Articles</span>
+              <span class="note">Writing and paper breakdowns</span>
+            </a>
+          </li>
+          <li>
+            <a href="certificates.html">
+              <span class="letter" aria-hidden="true">E</span>
+              <span class="label">Certificates</span>
+              <span class="note">Training and certifications</span>
+            </a>
+          </li>
+          <li>
+            <a href="independent-learning.html">
+              <span class="letter" aria-hidden="true">F</span>
+              <span class="label">Independent Learning</span>
+              <span class="note">Courses taken on my own</span>
+            </a>
+          </li>
+          <li>
+            <a href="volunteer.html">
+              <span class="letter" aria-hidden="true">G</span>
+              <span class="label">Volunteer Work</span>
+              <span class="note">Outreach and service</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="caption">
+          <span class="tag">Fig. 1b |</span>
+          <span class="lead">Contents.</span>
+          Panels are lettered in the order they appear across the site.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="colophon">
+  <div class="wrap colophon__grid">
+    <div>
+      <p class="eyebrow">Your Name</p>
+      <p style="margin:0">Cell biology portfolio · <a href="mailto:you@example.com">you@example.com</a></p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/yourusername">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/yourusername">LinkedIn</a></li>
+      <li><a href="assets/cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
